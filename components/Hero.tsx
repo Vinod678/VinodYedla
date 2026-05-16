@@ -194,7 +194,7 @@ export default function Hero() {
               {/* Photo */}
               <div className="relative rounded-2xl overflow-hidden w-full h-full border border-indigo-500/20 shadow-2xl">
                 <Image
-                  src="/assets/images/profile_1.png"
+                  src="/assets/images/profile_5.png"
                   alt="Vinod Yedla"
                   fill
                   className="object-cover"
