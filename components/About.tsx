@@ -46,7 +46,7 @@ export default function About() {
               and keeping my problem-solving sharp through algorithmic challenges. I believe the
               best code is the code no one has to maintain — clear, purposeful, and testable.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
               <button
                 onClick={() => window.dispatchEvent(new CustomEvent('open-resume'))}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all hover:-translate-y-px hover:shadow-[0_0_16px_rgba(99,102,241,0.3)]"

@@ -29,7 +29,7 @@ const ACCENT: Record<string, { border: string; dot: string; badge: string; text:
 }
 
 function ExpCard({ exp, index }: { exp: (typeof experiences)[0]; index: number }) {
-  const [open, setOpen] = useState(index === 0)
+  const [open, setOpen] = useState(false)
   const a = ACCENT[exp.accent]
 
   return (
@@ -78,7 +78,14 @@ function ExpCard({ exp, index }: { exp: (typeof experiences)[0]; index: number }
           />
         </button>
 
-        {/* Expandable content */}
+        {/* Description — always visible for first card only */}
+        {index === 0 && (
+          <div className="px-6 pb-4">
+            <p className="text-slate-400 text-sm leading-relaxed">{exp.description}</p>
+          </div>
+        )}
+
+        {/* Expandable: description (non-first) + achievements + tech */}
         <AnimatePresence initial={false}>
           {open && (
             <motion.div
@@ -89,7 +96,9 @@ function ExpCard({ exp, index }: { exp: (typeof experiences)[0]; index: number }
               className="overflow-hidden"
             >
               <div className="px-6 pb-6 border-t border-line pt-5">
-                <p className="text-slate-400 text-sm leading-relaxed mb-5">{exp.description}</p>
+                {index !== 0 && (
+                  <p className="text-slate-400 text-sm leading-relaxed mb-5">{exp.description}</p>
+                )}
 
                 <ul className="space-y-2.5 mb-6">
                   {exp.achievements.map((achievement, j) => (

@@ -70,7 +70,7 @@ export default function Hero() {
         <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-12 xl:gap-20 items-center">
 
           {/* ── Left: text ── */}
-          <div className="max-w-2xl w-full">
+          <div className="max-w-2xl w-full flex flex-col items-center lg:items-start">
 
             {/* Status badge */}
             <motion.div
@@ -88,7 +88,7 @@ export default function Hero() {
 
             {/* Greeting */}
             <motion.p
-              className="font-mono text-indigo-400 text-sm tracking-[0.18em] mb-3"
+              className="font-mono text-indigo-400 text-sm tracking-[0.18em] mb-3 text-center lg:text-left w-full"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.06, ease }}
@@ -98,7 +98,7 @@ export default function Hero() {
 
             {/* Name */}
             <motion.h1
-              className="font-black leading-[1.04] tracking-tight text-white mb-4"
+              className="font-black leading-[1.04] tracking-tight text-white mb-4 text-center lg:text-left w-full"
               style={{ fontSize: 'clamp(2.2rem, 8vw, 5.5rem)' }}
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -110,7 +110,7 @@ export default function Hero() {
 
             {/* Typing role */}
             <motion.div
-              className="mb-6 h-9 flex items-center"
+              className="mb-6 h-9 flex items-center justify-center lg:justify-start w-full"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
@@ -120,7 +120,7 @@ export default function Hero() {
 
             {/* Bio */}
             <motion.p
-              className="text-slate-400 text-base leading-relaxed max-w-xl mb-8"
+              className="text-slate-400 text-base leading-relaxed max-w-xl mb-8 text-center lg:text-left"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.28, ease }}
@@ -134,7 +134,7 @@ export default function Hero() {
 
             {/* CTAs */}
             <motion.div
-              className="flex flex-wrap gap-3 mb-10"
+              className="flex flex-wrap gap-3 mb-10 justify-center lg:justify-start w-full"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.36, ease }}
@@ -155,7 +155,7 @@ export default function Hero() {
 
             {/* Social + location */}
             <motion.div
-              className="flex items-center gap-4"
+              className="flex items-center gap-4 justify-center lg:justify-start w-full flex-wrap"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.46 }}
@@ -213,13 +213,13 @@ export default function Hero() {
 
         {/* Stats bar */}
         <motion.div
-          className="mt-12 sm:mt-16 lg:mt-20 pt-8 sm:pt-10 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6"
+          className="mt-12 sm:mt-16 lg:mt-20 pt-8 sm:pt-10 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-12 w-full justify-items-center"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.52, ease }}
         >
           {personalInfo.stats.map((s) => (
-            <div key={s.label} className="group">
+            <div key={s.label} className="group text-center">
               <p className="text-3xl font-bold mb-1">
                 <span className="grad">{s.value}</span>
               </p>
